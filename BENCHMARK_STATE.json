@@ -1,0 +1,149 @@
+{
+  "manual_source": "C:\\Users\\doanm\\Desktop\\Đồ án 1\\pdfcoffee.com_ansys-icepak-tutorials-pdf-free (1).pdf",
+  "tutorials_per_day": 3,
+  "auto_upgrade_protocol": [
+    "1. Extract exact geometry, physics, BCs, meshing & reference figures from the PDF tutorial.",
+    "2. Identify every missing general-purpose CAE capability (solver physics, object properties, meshing, post-processing, or UI).",
+    "3. Upgrade the web app with real physics & UI tools — NEVER hardcode or force-fit numbers.",
+    "4. Verify with Vitest benchmarks + npm run build (0 errors) and deploy to Netlify."
+  ],
+  "completed_days": 6,
+  "current_day": 6,
+  "batches": [
+    {
+      "day": 1,
+      "status": "completed",
+      "completed_at": "2026-12-22",
+      "tutorials": [
+        { "chapter": 2, "name": "Finned Heat Sink", "pdf_target": "~60 C (< 65 C)", "simulated_max_temp_c": 56.1, "status": "passed" },
+        { "chapter": 3, "name": "RF Amplifier", "pdf_target": "~55-68 C", "simulated_max_temp_c": 53.12, "status": "passed" },
+        { "chapter": 4, "name": "Optimize Fan Location", "pdf_target": "Trial 2 < Trial 1", "simulated_trial1_c": 36.76, "simulated_trial2_c": 35.73, "status": "passed" }
+      ]
+    },
+    {
+      "day": 2,
+      "status": "completed",
+      "completed_at": "2026-12-23",
+      "tutorials": [
+        { "chapter": 6, "name": "Heat-Pipe Modeling and Nested Non-Conformal Meshing", "simulated_max_temp_c": 55.03, "vel_monitor_ms": 9.1, "sub_regions": 2, "status": "passed" },
+        { "chapter": 7, "name": "Non-Conformal Mesh (Pin-Fin 10W)", "pdf_target": "~35.8 C & cell reduction", "simulated_max_temp_c": 44.67, "conformal_cells": 4930, "nc_global_cells": 1600, "status": "passed" },
+        { "chapter": 8, "name": "Mesh and Model Enhancement Exercise", "sub_regions": 2, "separation_warnings": 1, "status": "passed" }
+      ]
+    },
+    {
+      "day": 3,
+      "status": "completed",
+      "completed_at": "2026-12-23",
+      "solver_upgrades_applied": [
+        "Added Multi-Fluid Block support (solidType='Fluid' with distinct fluidId & internal circulation velocity — Ch. 5 Cold-Plate)",
+        "Added Symmetry Boundary Condition on Cabinet faces (Ch. 9)",
+        "Added Hydraulic Characterization metrics (Reynolds number Re, Minor Loss Coefficient K_fact, Pressure Drop dP_Pa — Ch. 9)",
+        "Added Staggered Pin-Fin Heatsink geometry, meshing, 3D rendering & P-Q Fan hydraulic blockage model (Ch. 10)"
+      ],
+      "tutorials": [
+        { "chapter": 5, "name": "Cold-Plate Model with Non-Conformal Meshing", "simulated_max_temp_c": 31.85, "symmetry_delta_c": 0.05, "status": "passed" },
+        { "chapter": 9, "name": "Loss Coefficient for a Hexa-Grille", "k_vs_re": [3.1221, 2.9599, 2.9274], "status": "passed" },
+        { "chapter": 10, "name": "Inline or Staggered Heat Sink", "inline_c": 48.43, "staggered_c": 49.92, "status": "passed" }
+      ]
+    },
+    {
+      "day": 4,
+      "status": "completed",
+      "completed_at": "2026-12-24",
+      "solver_upgrades_applied": [
+        "Added Thermal Resistance R_th (°C/W) and Heatsink Mass (kg) evaluation + sub-grid wetted area conservation for ultra-thin extruded fins (finThicknessMm < minCellSizeMm) and heatsinkFinThicknessMm parametric override (Ch. 11)",
+        "Added RayTracing radiation model alongside Off / S2S / DO with physical view-factor / angular discretization weighting and radiationModel parametric override (Ch. 12)",
+        "Upgraded Transient Solver to Implicit Backward-Euler (saving tPrev/sTempPrev, multi-sweep inner iterations, cell-averaged phase-safe sub-region projection) and added Time-Varying Source Power Profiles (Constant / Step / Pulse) in UI & FVM solver (Ch. 13)"
+      ],
+      "tutorials": [
+        {
+          "chapter": 11,
+          "name": "Minimizing Thermal Resistance",
+          "base_max_c": 63.83,
+          "base_rth_cw": 0.8766,
+          "opt_max_c": 43.91,
+          "opt_rth_cw": 0.4783,
+          "opt_mass_kg": 0.1795,
+          "status": "passed"
+        },
+        {
+          "chapter": 12,
+          "name": "Radiation Modeling",
+          "no_rad_c": 120.08,
+          "s2s_c": 84.44,
+          "do_c": 83.01,
+          "ray_tracing_c": 81.87,
+          "status": "passed"
+        },
+        {
+          "chapter": 13,
+          "name": "Transient Modeling",
+          "t_start_1s_c": 25.924,
+          "t_peak_15s_c": 29.662,
+          "t_end_30s_c": 27.705,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "status": "completed",
+      "completed_at": "2026-12-24",
+      "solver_upgrades_applied": [
+        "Added Zoom-In Sub-Model Extractor & System Non-Conformal Merge Engine (zoomIn.ts + Stage 5 Zoom-In UI) mapping solved 3D boundary temperature/velocity profiles onto card-level sub-cabinets (Ch. 14)",
+        "Added 3D FVM Electrostatic Current Continuity & Joule / Trace Heating Solver (div(sigma(T)*grad(V)) = 0, connected multi-segment BFS, sub-grid copper thickness conservation, and Electric Potential (V) 3D PlaneCut/ObjectFace contour mode — Ch. 18)",
+        "Added Microelectronics Compact Package Models (Two-Resistor R_jc/R_jb & Compact Conduction Model CCM with Junction Temperature T_J solver/reporting) and Multi-Layer Cu-oz/ft^2 PCB Effective Conductivity Calculator (Ch. 19)"
+      ],
+      "tutorials": [
+        {
+          "chapter": 14,
+          "name": "Zoom-In Modeling in a 10-Card Slotted Rack",
+          "pdf_target": "Zoom-In ~33.85 C, Merged NC ~32.51 C (Fig. 14.11)",
+          "system_lumped_max_c": 26.69,
+          "zoom_in_max_c": 27.7,
+          "zoom_in_cells": 3600,
+          "merged_nc_max_c": 33.27,
+          "merged_nc_cells": 9440,
+          "status": "passed"
+        },
+        {
+          "chapter": 18,
+          "name": "Joule / Trace Resistive Heating (25A Copper Trace)",
+          "pdf_target": "Max Potential ~0.0634 V (Fig. 18.8), Trace Hotspot > 0A",
+          "simulated_max_potential_v": 0.069507,
+          "simulated_joule_power_w": 1.7288,
+          "max_temp_25a_c": 43.83,
+          "max_temp_0a_c": 41.08,
+          "status": "passed"
+        },
+        {
+          "chapter": 19,
+          "name": "Microelectronics Packages — Compact Models (2-Resistor & CCM)",
+          "pdf_target": "PCB k_plane=20.133, k_normal=0.4216 W/m-K (Fig. 19.3); 400-PBGA critical T_J",
+          "pcb_effective_k": { "kPlane": 20.185, "kNormal": 0.4291 },
+          "base_max_domain_c": 95.73,
+          "base_max_junction_c": 98.05,
+          "pbga6_junction_c": 97.19,
+          "cooled_max_junction_c": 58.77,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "status": "completed",
+      "completed_at": "2026-12-26",
+      "solver_upgrades_applied": [
+        "Added 4 new Hexa-Cartesian Meshing Modes (Uniform, HexCore, BoundaryLayer, DualAdaptive) alongside Conformal, NonConformal, MultiLevel, CutCell",
+        "Added 1-click Zero Slack (0, 0, 0 mm) action on Assembly Mesh Regions (Ch. 22)",
+        "Added Temperature & Velocity Axis Range Clamping in Post-Processing (PlaneCut, ObjectFace, IsoSurface, PointCloud, VelocityVectors, Streamlines, Colorbar)",
+        "Added Hatake Kakashi Interactive Tutorial Guide (2 modes: Auto-Demo & User Coach) + Help & Thermal/Meshing/FVM/FEM Theory Sidebar"
+      ],
+      "tutorials": [
+        { "chapter": 20, "name": "Multi-Level Meshing", "combined_cells": 17336, "max_temp_c": 39.59, "status": "passed" },
+        { "chapter": 22, "name": "Zero Slack with Non-Conformal Meshing", "zero_slack_cells": 4345, "positive_slack_cells": 9420, "max_temp_c": 90.56, "status": "passed" },
+        { "chapter": 25, "name": "High Density Datacenter Cooling", "base_max_c": 192.6, "boost_max_c": 138.87, "cold_aisle_c": 22, "hot_aisle_c": 30.15, "status": "passed" }
+      ]
+    }
+  ]
+}

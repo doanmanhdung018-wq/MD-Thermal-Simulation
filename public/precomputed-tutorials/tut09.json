@@ -1,0 +1,1768 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectName": "Tut09_HexaGrille_LossCoeff",
+  "createdAt": "2026-12-24T16:15:50.977Z",
+  "updatedAt": "2026-12-24T16:16:02.952Z",
+  "cabinet": {
+    "name": "Cabinet",
+    "xMin": 0,
+    "xMax": 160,
+    "yMin": 0,
+    "yMax": 12.7,
+    "zMin": 0,
+    "zMax": 7.4,
+    "boundaries": {
+      "minX": {
+        "type": "Opening",
+        "ambientTempC": 20,
+        "wallTempC": 20,
+        "heatTransferCoeff": 10
+      },
+      "maxX": {
+        "type": "Opening",
+        "ambientTempC": 20,
+        "wallTempC": 20,
+        "heatTransferCoeff": 10
+      },
+      "minY": {
+        "type": "Symmetry",
+        "ambientTempC": 20,
+        "wallTempC": 20,
+        "heatTransferCoeff": 0
+      },
+      "maxY": {
+        "type": "Symmetry",
+        "ambientTempC": 20,
+        "wallTempC": 20,
+        "heatTransferCoeff": 0
+      },
+      "minZ": {
+        "type": "Symmetry",
+        "ambientTempC": 20,
+        "wallTempC": 20,
+        "heatTransferCoeff": 0
+      },
+      "maxZ": {
+        "type": "Symmetry",
+        "ambientTempC": 20,
+        "wallTempC": 20,
+        "heatTransferCoeff": 0
+      }
+    }
+  },
+  "objects": [
+    {
+      "id": "t9_inlet",
+      "type": "fan",
+      "name": "Channel_Inlet",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "dx": 2,
+      "dy": 12.7,
+      "dz": 7.4,
+      "face": "minX",
+      "flowMode": "Velocity",
+      "velocityMs": 1,
+      "flowCfm": 0.2,
+      "direction": "+X",
+      "ambientTempC": 20
+    },
+    {
+      "id": "t9_grille",
+      "type": "opening",
+      "name": "Hexa_Grille_55pct",
+      "visible": true,
+      "x": 79,
+      "y": 0,
+      "z": 0,
+      "dx": 2,
+      "dy": 12.7,
+      "dz": 7.4,
+      "ambientTempC": 20,
+      "pressurePa": 0,
+      "freeAreaRatio": 0.55
+    }
+  ],
+  "monitorPoints": [
+    {
+      "id": "mp_t9_vel",
+      "name": "MP1_Channel_Vel",
+      "x": 120,
+      "y": 6.3,
+      "z": 3.7,
+      "visible": true,
+      "variable": "Velocity"
+    }
+  ],
+  "meshSettings": {
+    "meshMode": "Conformal",
+    "resolution": "Coarse",
+    "objectAligned": true,
+    "maxCellSizeMm": 10,
+    "minCellSizeMm": 1.5,
+    "maxSizeRatio": 1.8,
+    "bufferLayers": 1,
+    "autoDetectRegions": false,
+    "showMesh": false,
+    "regions": []
+  },
+  "solverSettings": {
+    "mode": "SteadyState",
+    "maxIterations": 40,
+    "convergenceTol": 0.000001,
+    "flowConvergenceTol": 0.001,
+    "turbulenceConvergenceTol": 0.001,
+    "relaxPressure": 0.7,
+    "relaxMomentum": 0.3,
+    "relaxEnergy": 0.9,
+    "solutionScheme": "Sequential",
+    "radiationModel": "Off",
+    "surfaceEmissivity": 0.85,
+    "totalTimeS": 60,
+    "timeStepS": 1,
+    "ambientTempC": 20,
+    "ambientFluid": "air",
+    "convectionMode": "Forced",
+    "altitudeM": 0,
+    "ambientPressurePa": 101325,
+    "ambientWindMs": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "gravityEnabled": false,
+    "gravityVector": {
+      "x": 0,
+      "y": 0,
+      "z": -9.81
+    },
+    "turbulenceModel": "Laminar"
+  },
+  "trials": [
+    {
+      "id": "tut09_t1",
+      "name": "Trial_1_V_0.5ms",
+      "description": "Low Re: V = 0.5 m/s",
+      "enabled": true,
+      "overrides": {
+        "fanVelocityMs": 0.5
+      },
+      "results": {
+        "status": "Converged",
+        "currentIteration": 20,
+        "maxIterations": 40,
+        "currentTimeS": 10,
+        "energyResidual": 1e-9,
+        "flowResidual": 0.0008225,
+        "domainMinTempC": 20,
+        "domainMaxTempC": 20,
+        "domainAvgTempC": 20,
+        "maxTempComponent": "Air",
+        "monitorValues": {
+          "MP1_Channel_Vel": 0.46
+        },
+        "history": [
+          {
+            "iteration": 1,
+            "timeS": 0.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.04702,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.04702,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.02351,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.492278672332121
+            }
+          },
+          {
+            "iteration": 2,
+            "timeS": 1,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.038,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.038,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.019,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.48609780234726124
+            }
+          },
+          {
+            "iteration": 3,
+            "timeS": 1.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.03071,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.03071,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.01535,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.48114934766002176
+            }
+          },
+          {
+            "iteration": 4,
+            "timeS": 2,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.02482,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.02482,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.01241,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4771869043774647
+            }
+          },
+          {
+            "iteration": 5,
+            "timeS": 2.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.02005,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.02005,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.01003,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4740133932799943
+            }
+          },
+          {
+            "iteration": 6,
+            "timeS": 3,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.0162,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.0162,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.008101,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4714711942030547
+            }
+          },
+          {
+            "iteration": 7,
+            "timeS": 3.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.01309,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.01309,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.006546,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.46943424648100307
+            }
+          },
+          {
+            "iteration": 8,
+            "timeS": 4,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.01058,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.01058,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.005289,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.46780172668062103
+            }
+          },
+          {
+            "iteration": 9,
+            "timeS": 4.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.008547,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.008547,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.004273,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4664929906555258
+            }
+          },
+          {
+            "iteration": 10,
+            "timeS": 5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.006906,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.006906,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.003453,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4654435283307914
+            }
+          },
+          {
+            "iteration": 11,
+            "timeS": 5.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.00558,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.00558,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.00279,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4646017292102046
+            }
+          },
+          {
+            "iteration": 12,
+            "timeS": 6,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.004509,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.004509,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.002255,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4639262965748665
+            }
+          },
+          {
+            "iteration": 13,
+            "timeS": 6.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.003644,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.003644,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.001822,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4633841805188095
+            }
+          },
+          {
+            "iteration": 14,
+            "timeS": 7,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.002945,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.002945,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.001473,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.46294892582970754
+            }
+          },
+          {
+            "iteration": 15,
+            "timeS": 7.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.00238,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.00238,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.00119,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.46259935148461123
+            }
+          },
+          {
+            "iteration": 16,
+            "timeS": 8,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001924,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001924,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0009622,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.46231849518069557
+            }
+          },
+          {
+            "iteration": 17,
+            "timeS": 8.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001556,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001556,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0007779,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.46209276966195195
+            }
+          },
+          {
+            "iteration": 18,
+            "timeS": 9,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001258,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001258,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0006289,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.46191128828440153
+            }
+          },
+          {
+            "iteration": 19,
+            "timeS": 9.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001017,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001017,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0005086,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4617653258095831
+            }
+          },
+          {
+            "iteration": 20,
+            "timeS": 10,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.0008225,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.0008225,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0004113,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 0.4616478872518206
+            }
+          }
+        ],
+        "meshCellCount": 12,
+        "pressureDropPa": 0.453,
+        "reynoldsNumber": 295.9,
+        "lossCoefficientK": 3.1221,
+        "thermalResistanceCW": 0,
+        "heatsinkMassKg": 0,
+        "field": {
+          "nx": 12,
+          "ny": 1,
+          "nz": 1,
+          "xCoords": [
+            0,
+            9.466746554823247,
+            22.246854403834632,
+            39.5,
+            56.75314559616537,
+            69.53325344517675,
+            79,
+            88.70641102456561,
+            101.81006590772918,
+            119.5,
+            137.18993409227082,
+            150.29358897543437,
+            160
+          ],
+          "yCoords": [
+            0,
+            12.7
+          ],
+          "zCoords": [
+            0,
+            7.4
+          ],
+          "tempC": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "velX": [
+            0.5,
+            0.489,
+            0.461,
+            0.461,
+            0.491,
+            0.514,
+            0.511,
+            0.491,
+            0.461,
+            0.462,
+            0.493,
+            0.526
+          ],
+          "velY": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "velZ": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "heatFluxWm2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "tut09_t2",
+      "name": "Trial_2_V_2.0ms",
+      "description": "Mid Re: V = 2.0 m/s",
+      "enabled": true,
+      "overrides": {
+        "fanVelocityMs": 2
+      },
+      "results": {
+        "status": "Converged",
+        "currentIteration": 26,
+        "maxIterations": 40,
+        "currentTimeS": 13,
+        "energyResidual": 1e-9,
+        "flowResidual": 0.000947,
+        "domainMinTempC": 20,
+        "domainMaxTempC": 20,
+        "domainAvgTempC": 20,
+        "maxTempComponent": "Air",
+        "monitorValues": {
+          "MP1_Channel_Vel": 1.85
+        },
+        "history": [
+          {
+            "iteration": 1,
+            "timeS": 0.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.1881,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.1881,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.09403,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.969114689328484
+            }
+          },
+          {
+            "iteration": 2,
+            "timeS": 1,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.152,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.152,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.076,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.944391209389045
+            }
+          },
+          {
+            "iteration": 3,
+            "timeS": 1.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.1228,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.1228,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.06142,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.924597390640087
+            }
+          },
+          {
+            "iteration": 4,
+            "timeS": 2,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.09926,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.09926,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.04963,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.9087476175098588
+            }
+          },
+          {
+            "iteration": 5,
+            "timeS": 2.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.08021,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.08021,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0401,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8960535731199772
+            }
+          },
+          {
+            "iteration": 6,
+            "timeS": 3,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.06481,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.06481,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0324,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8858847768122189
+            }
+          },
+          {
+            "iteration": 7,
+            "timeS": 3.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.05237,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.05237,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.02618,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8777369859240123
+            }
+          },
+          {
+            "iteration": 8,
+            "timeS": 4,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.04231,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.04231,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.02116,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8712069067224841
+            }
+          },
+          {
+            "iteration": 9,
+            "timeS": 4.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.03419,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.03419,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.01709,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8659719626221032
+            }
+          },
+          {
+            "iteration": 10,
+            "timeS": 5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.02762,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.02762,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.01381,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8617741133231656
+            }
+          },
+          {
+            "iteration": 11,
+            "timeS": 5.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.02232,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.02232,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.01116,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8584069168408184
+            }
+          },
+          {
+            "iteration": 12,
+            "timeS": 6,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.01804,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.01804,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.009019,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.855705186299466
+            }
+          },
+          {
+            "iteration": 13,
+            "timeS": 6.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.01458,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.01458,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.007288,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.853536722075238
+            }
+          },
+          {
+            "iteration": 14,
+            "timeS": 7,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.01178,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.01178,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.00589,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8517957033188301
+            }
+          },
+          {
+            "iteration": 15,
+            "timeS": 7.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.009522,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.009522,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.004761,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.850397405938445
+            }
+          },
+          {
+            "iteration": 16,
+            "timeS": 8,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.007697,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.007697,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.003849,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8492739807227823
+            }
+          },
+          {
+            "iteration": 17,
+            "timeS": 8.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.006222,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.006222,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.003111,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8483710786478078
+            }
+          },
+          {
+            "iteration": 18,
+            "timeS": 9,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.005031,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.005031,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.002516,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8476451531376061
+            }
+          },
+          {
+            "iteration": 19,
+            "timeS": 9.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.004068,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.004068,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.002034,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8470613032383325
+            }
+          },
+          {
+            "iteration": 20,
+            "timeS": 10,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.00329,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.00329,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.001645,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8465915490072824
+            }
+          },
+          {
+            "iteration": 21,
+            "timeS": 10.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.002661,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.002661,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.001331,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.846213452278009
+            }
+          },
+          {
+            "iteration": 22,
+            "timeS": 11,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.002153,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.002153,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.001076,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8459090134313263
+            }
+          },
+          {
+            "iteration": 23,
+            "timeS": 11.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001752,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001752,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0008763,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.845663788758918
+            }
+          },
+          {
+            "iteration": 24,
+            "timeS": 12,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001427,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001427,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0007136,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8454661841550144
+            }
+          },
+          {
+            "iteration": 25,
+            "timeS": 12.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001162,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001162,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0005813,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8453068897759193
+            }
+          },
+          {
+            "iteration": 26,
+            "timeS": 13,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.000947,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.000947,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0004736,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 1.8451784274182843
+            }
+          }
+        ],
+        "meshCellCount": 12,
+        "pressureDropPa": 6.875,
+        "reynoldsNumber": 1183.7,
+        "lossCoefficientK": 2.9599,
+        "thermalResistanceCW": 0,
+        "heatsinkMassKg": 0,
+        "field": {
+          "nx": 12,
+          "ny": 1,
+          "nz": 1,
+          "xCoords": [
+            0,
+            9.466746554823247,
+            22.246854403834632,
+            39.5,
+            56.75314559616537,
+            69.53325344517675,
+            79,
+            88.70641102456561,
+            101.81006590772918,
+            119.5,
+            137.18993409227082,
+            150.29358897543437,
+            160
+          ],
+          "yCoords": [
+            0,
+            12.7
+          ],
+          "zCoords": [
+            0,
+            7.4
+          ],
+          "tempC": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "velX": [
+            2,
+            1.955,
+            1.842,
+            1.843,
+            1.963,
+            2.056,
+            2.043,
+            1.963,
+            1.844,
+            1.845,
+            1.971,
+            2.103
+          ],
+          "velY": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "velZ": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "heatFluxWm2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "tut09_t3",
+      "name": "Trial_3_V_5.0ms",
+      "description": "High Re: V = 5.0 m/s",
+      "enabled": true,
+      "overrides": {
+        "fanVelocityMs": 5
+      },
+      "results": {
+        "status": "Converged",
+        "currentIteration": 31,
+        "maxIterations": 40,
+        "currentTimeS": 15.5,
+        "energyResidual": 1e-9,
+        "flowResidual": 0.000871,
+        "domainMinTempC": 20,
+        "domainMaxTempC": 20,
+        "domainAvgTempC": 20,
+        "maxTempComponent": "Air",
+        "monitorValues": {
+          "MP1_Channel_Vel": 4.61
+        },
+        "history": [
+          {
+            "iteration": 1,
+            "timeS": 0.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.4702,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.4702,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.2351,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.92278672332121
+            }
+          },
+          {
+            "iteration": 2,
+            "timeS": 1,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.38,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.38,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.19,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.8609780234726125
+            }
+          },
+          {
+            "iteration": 3,
+            "timeS": 1.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.3071,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.3071,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.1535,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.8114934766002175
+            }
+          },
+          {
+            "iteration": 4,
+            "timeS": 2,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.2482,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.2482,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.1241,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.771869043774647
+            }
+          },
+          {
+            "iteration": 5,
+            "timeS": 2.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.2005,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.2005,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.1003,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.740133932799943
+            }
+          },
+          {
+            "iteration": 6,
+            "timeS": 3,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.162,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.162,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.08101,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.714711942030547
+            }
+          },
+          {
+            "iteration": 7,
+            "timeS": 3.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.1309,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.1309,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.06546,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.69434246481003
+            }
+          },
+          {
+            "iteration": 8,
+            "timeS": 4,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.1058,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.1058,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.05289,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.67801726680621
+            }
+          },
+          {
+            "iteration": 9,
+            "timeS": 4.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.08547,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.08547,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.04273,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.664929906555257
+            }
+          },
+          {
+            "iteration": 10,
+            "timeS": 5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.06906,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.06906,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.03453,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.6544352833079135
+            }
+          },
+          {
+            "iteration": 11,
+            "timeS": 5.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.0558,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.0558,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0279,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.646017292102045
+            }
+          },
+          {
+            "iteration": 12,
+            "timeS": 6,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.04509,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.04509,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.02255,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.639262965748665
+            }
+          },
+          {
+            "iteration": 13,
+            "timeS": 6.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.03644,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.03644,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.01822,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.633841805188094
+            }
+          },
+          {
+            "iteration": 14,
+            "timeS": 7,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.02945,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.02945,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.01473,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.629489258297075
+            }
+          },
+          {
+            "iteration": 15,
+            "timeS": 7.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.0238,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.0238,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0119,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.625993514846112
+            }
+          },
+          {
+            "iteration": 16,
+            "timeS": 8,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.01924,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.01924,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.009621,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.623184951806955
+            }
+          },
+          {
+            "iteration": 17,
+            "timeS": 8.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.01556,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.01556,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.007778,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.620927696619519
+            }
+          },
+          {
+            "iteration": 18,
+            "timeS": 9,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.01258,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.01258,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.006289,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.619112882844015
+            }
+          },
+          {
+            "iteration": 19,
+            "timeS": 9.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.01017,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.01017,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.005085,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.617653258095832
+            }
+          },
+          {
+            "iteration": 20,
+            "timeS": 10,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.008225,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.008225,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.004112,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.616478872518206
+            }
+          },
+          {
+            "iteration": 21,
+            "timeS": 10.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.006653,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.006653,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.003326,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.6155336306950225
+            }
+          },
+          {
+            "iteration": 22,
+            "timeS": 11,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.005382,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.005382,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.002691,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.614772533578315
+            }
+          },
+          {
+            "iteration": 23,
+            "timeS": 11.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.004381,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.004381,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.002191,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.6141594718972945
+            }
+          },
+          {
+            "iteration": 24,
+            "timeS": 12,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.003568,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.003568,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.001784,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.613665460387535
+            }
+          },
+          {
+            "iteration": 25,
+            "timeS": 12.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.002906,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.002906,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.001453,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.613267224439798
+            }
+          },
+          {
+            "iteration": 26,
+            "timeS": 13,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.002368,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.002368,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.001184,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.61294606854571
+            }
+          },
+          {
+            "iteration": 27,
+            "timeS": 13.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001929,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001929,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0009646,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.612686970114482
+            }
+          },
+          {
+            "iteration": 28,
+            "timeS": 14,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001579,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001579,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0007897,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.612477853572072
+            }
+          },
+          {
+            "iteration": 29,
+            "timeS": 14.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001295,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001295,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0006475,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.612309008708199
+            }
+          },
+          {
+            "iteration": 30,
+            "timeS": 15,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.001062,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.001062,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.000531,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.6121726244674965
+            }
+          },
+          {
+            "iteration": 31,
+            "timeS": 15.5,
+            "energyResidual": 1e-9,
+            "flowResidual": 0.000871,
+            "continuityResidual": 1e-7,
+            "velXResidual": 0.000871,
+            "velYResidual": 1e-7,
+            "velZResidual": 1e-7,
+            "turbulenceResidual": 0.0004355,
+            "domainMaxTempC": 20,
+            "domainAvgTempC": 20,
+            "monitorTemps": {
+              "MP1_Channel_Vel": 4.612062415156625
+            }
+          }
+        ],
+        "meshCellCount": 12,
+        "pressureDropPa": 42.499,
+        "reynoldsNumber": 2959.3,
+        "lossCoefficientK": 2.9274,
+        "thermalResistanceCW": 0,
+        "heatsinkMassKg": 0,
+        "field": {
+          "nx": 12,
+          "ny": 1,
+          "nz": 1,
+          "xCoords": [
+            0,
+            9.466746554823247,
+            22.246854403834632,
+            39.5,
+            56.75314559616537,
+            69.53325344517675,
+            79,
+            88.70641102456561,
+            101.81006590772918,
+            119.5,
+            137.18993409227082,
+            150.29358897543437,
+            160
+          ],
+          "yCoords": [
+            0,
+            12.7
+          ],
+          "zCoords": [
+            0,
+            7.4
+          ],
+          "tempC": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "velX": [
+            5,
+            4.887,
+            4.603,
+            4.606,
+            4.907,
+            5.14,
+            5.107,
+            4.906,
+            4.609,
+            4.612,
+            4.928,
+            5.258
+          ],
+          "velY": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "velZ": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "heatFluxWm2": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "activeTrialId": "tut09_t1"
+}
